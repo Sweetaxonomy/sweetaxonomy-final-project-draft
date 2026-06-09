@@ -18,15 +18,16 @@ class User(db.Model):
         return {
             "id": self.id,
             "email": self.email,
-            "is_active": self.is_active
+            "is_active": self.is_active 
         }
+    
+
 
 ##---------------------- data model Workshop ---------------
 class Workshop(db.Model):
     __tablename__ = "workshops"
 
     id = db.Column(db.Integer, primary_key=True)
-
     company_name = db.Column(db.String(120), nullable=False)
     cif = db.Column(db.String(20), unique=True, nullable=False)
     phone = db.Column(db.String(20), nullable=False)
@@ -36,8 +37,10 @@ class Workshop(db.Model):
     city = db.Column(db.String(80), nullable=True)
     postal_code = db.Column(db.String(20), nullable=True)
     is_active = db.Column(db.Boolean(), default=True, nullable=False)
-    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    created_at = db.Column(db.DateTime, default=datetime.now(datetime.timezone.utc))
     employees = db.relationship("Employee", backref="workshop", lazy=True)
+    updated_at = db.Column(db.DateTime, default=datetime.now(datetime.timezone.utc))
+
 
     def serialize(self):
         return {
@@ -50,15 +53,15 @@ class Workshop(db.Model):
             "city": self.city,
             "postal_code": self.postal_code,
             "is_active": self.is_active,
-            "created_at": self.created_at.isoformat() if self.created_at else None
+            "created_at": self.created_at.isoformat()
         }
+    
 ##---------------------- data model Employe -------------------
 
 class Employee(db.Model):
     __tablename__ = "employees"
 
     id = db.Column(db.Integer, primary_key=True)
-
     first_name = db.Column(db.String(80), nullable=False)
     last_name = db.Column(db.String(80), nullable=False)
     dni = db.Column(db.String(20), unique=True, nullable=True)
@@ -68,7 +71,8 @@ class Employee(db.Model):
     role = db.Column(db.String(20), nullable=False)
     workshop_id = db.Column(db.Integer, db.ForeignKey("workshops.id"), nullable=False)
     is_active = db.Column(db.Boolean(), default=True, nullable=False)
-    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    created_at = db.Column(db.DateTime, default=datetime.now(datetime.timezone.utc))
+    updated_at = db.Column(db.DateTime, default=datetime.now(datetime.timezone.utc))
 
     def serialize(self):
         return {
@@ -81,5 +85,5 @@ class Employee(db.Model):
             "role": self.role,
             "workshop_id": self.workshop_id,
             "is_active": self.is_active,
-            "created_at": self.created_at.isoformat() if self.created_at else None
+            "created_at": self.created_at.isoformat()
         }
