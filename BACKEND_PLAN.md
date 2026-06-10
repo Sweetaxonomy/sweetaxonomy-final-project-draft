@@ -44,3 +44,16 @@ Crear el backend base para registrar talleres y empleados, con roles de coordina
 - POST /api/taller/mecanico/register
 - POST /api/employee/login
 - GET /api/taller/<int:taller_id>/employees
+
+## Fase I
+
+1. Un taller/empresa se registra.
+2. Ese taller queda guardado en la base de datos.
+3. El taller puede hacer login.
+4. Una vez dentro, el taller puede registrar empleados.
+5. Cada empleado pertenece a un taller concreto.
+6. Cada empleado tiene un rol:
+   - coordinador
+   - mecanico
+7. El taller puede ver un mini dashboard con cuántos empleados tiene.????
+8. Los empleados también pueden hacer login.
